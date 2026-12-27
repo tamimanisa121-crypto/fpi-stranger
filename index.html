@@ -3,163 +3,355 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>System Update · FPI Strangers</title>
-<meta name="description" content="FPI Strangers System Update & Maintenance Mode">
+<title>FPI Strangers | ফেনী পলিটেকনিক ইনস্টিটিউটের অচেনা আড্ডা</title>
+<meta name="description" content="FPI Strangers - ফেনী পলিটেকনিক ইনস্টিটিউটের শিক্ষার্থীদের জন্য সম্পূর্ণ নিরাপদ ও অ্যানোনিমাস স্ট্রেঞ্জার চ্যাট প্ল্যাটফর্ম।">
 <meta name="theme-color" content="#060913">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap">
 <style>
+@font-face{
+  font-family:"Kohinoor Bangla";
+  src:local("Kohinoor Bangla"),local("KohinoorBangla-Regular"),url("./fonts/KohinoorBangla.woff2") format("woff2");
+  font-weight:400 700;
+  font-style:normal;
+  font-display:swap;
+}
+
 :root[data-theme="dark"]{
   color-scheme:dark;
   --bg:#060913;
-  --surface:rgba(13,19,38,.78);
-  --surface-2:rgba(20,28,54,.82);
+  --surface:rgba(13,19,38,.72);
+  --surface-strong:rgba(10,15,31,.88);
   --border:rgba(255,255,255,.12);
   --text:#f8fafc;
   --muted:#9aa8c7;
   --accent:#7dd3fc;
   --accent-2:#c084fc;
-  --accent-3:#4ade80;
+  --accent-3:#a3e635;
   --btn-text:#060913;
-  --pill-bg:rgba(125,211,252,.14);
-  --pill-text:#bae6fd;
-  --orb-1:rgba(56,189,248,.24);
-  --orb-2:rgba(192,132,252,.22);
-  --shadow:0 24px 70px rgba(0,0,0,.55);
+  --pill-bg:rgba(34,197,94,.14);
+  --pill-text:#4ade80;
+  --pill-border:rgba(74,222,128,.32);
+  --orb-1:rgba(56,189,248,.28);
+  --orb-2:rgba(192,132,252,.25);
+  --orb-3:rgba(163,230,53,.16);
+  --shadow:0 24px 60px rgba(0,0,0,.52);
+  --rim:linear-gradient(135deg,rgba(125,211,252,.35),transparent 45%,rgba(192,132,252,.32));
+  --msg-in:rgba(18,27,54,.92);
+  --sys-bg:rgba(125,211,252,.12);
+  --sys-text:#bae6fd;
 }
+
 :root[data-theme="light"]{
   color-scheme:light;
   --bg:#eef3fb;
-  --surface:rgba(255,255,255,.92);
-  --surface-2:rgba(244,247,255,.96);
+  --surface:rgba(255,255,255,.86);
+  --surface-strong:rgba(255,255,255,.95);
   --border:rgba(15,23,42,.12);
   --text:#0c162d;
   --muted:#475569;
-  --accent:#2563eb;
+  --accent:#1d4ed8;
   --accent-2:#7c3aed;
   --accent-3:#059669;
   --btn-text:#ffffff;
-  --pill-bg:rgba(124,58,237,.12);
-  --pill-text:#5b21b6;
-  --orb-1:rgba(37,99,235,.16);
+  --pill-bg:rgba(16,185,129,.14);
+  --pill-text:#047857;
+  --pill-border:rgba(5,150,105,.30);
+  --orb-1:rgba(37,99,235,.18);
   --orb-2:rgba(124,58,237,.14);
-  --shadow:0 20px 50px rgba(15,23,42,.10);
+  --orb-3:rgba(16,185,129,.14);
+  --shadow:0 18px 44px rgba(15,23,42,.10);
+  --rim:linear-gradient(135deg,rgba(37,99,235,.25),transparent 45%,rgba(124,58,237,.22));
+  --msg-in:#ffffff;
+  --sys-bg:#e0ecff;
+  --sys-text:#1e3a8a;
 }
+
 *{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-  font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,-apple-system,sans-serif;
-  background:var(--bg);color:var(--text);min-height:100vh;
-  padding:18px 16px 96px;overflow-x:hidden;
+  font-family:"Kohinoor Bangla","Hind Siliguri","Noto Sans Bengali",system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  padding:14px 16px 48px;
   transition:background-color .35s ease,color .35s ease;
 }
-.aurora{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
-.orb{position:absolute;border-radius:50%;filter:blur(95px)}
-.orb.one{width:420px;height:420px;top:-120px;left:-100px;background:var(--orb-1)}
-.orb.two{width:460px;height:460px;bottom:-140px;right:-120px;background:var(--orb-2)}
+body.chat-locked{overflow:hidden}
+section[id],div[id]{scroll-margin-top:24px}
 
-.topbar{
-  max-width:680px;margin:0 auto 18px;padding:10px 14px;border-radius:999px;
-  background:var(--surface);border:1px solid var(--border);backdrop-filter:blur(18px);
-  display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow);
+.emoji-img{width:1.15em;height:1.15em;display:inline-block;vertical-align:-0.2em;pointer-events:none;user-select:none}
+
+/* Ambient Aurora Orbs */
+.aurora{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);animation:drift 16s ease-in-out infinite alternate}
+.orb.one{width:420px;height:420px;top:-110px;left:-90px;background:var(--orb-1)}
+.orb.two{width:460px;height:460px;top:18%;right:-140px;background:var(--orb-2);animation-delay:-5s}
+.orb.three{width:380px;height:380px;bottom:-120px;left:22%;background:var(--orb-3);animation-delay:-9s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(36px,28px) scale(1.12)}}
+
+/* Unlocked Top Bar */
+.top-bar-wrap{position:relative;z-index:50;margin-bottom:10px}
+header{
+  max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:9px 14px;border-radius:999px;background:var(--surface-strong);
+  backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
+  border:1px solid var(--border);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.16);
+  position:relative;
 }
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
-.brand-logo{
-  width:40px;height:40px;border-radius:50%;object-fit:contain;
-  background:var(--bg);border:1px solid var(--border);padding:2px;flex-shrink:0;
+.logo{width:38px;height:38px;border-radius:50%;object-fit:contain;background:var(--bg);border:1px solid var(--border);padding:2px;flex-shrink:0}
+.brand h2{font-size:16.5px;font-weight:700;white-space:nowrap}
+.brand p{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.live-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
+  background:var(--pill-bg);color:var(--pill-text);border:1px solid var(--pill-border);
+  font-size:12px;font-weight:700;white-space:nowrap;
 }
-.brand-fallback{
-  width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
-  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--btn-text);
-  font-weight:800;font-size:13px;flex-shrink:0;
+.dot-online{width:8px;height:8px;border-radius:50%;background:currentColor;animation:pulseGreen 1.8s infinite}
+@keyframes pulseGreen{0%{box-shadow:0 0 0 0 rgba(74,222,128,.55)}70%{box-shadow:0 0 0 6px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.icon-btn{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--border);
+  background:var(--surface);color:var(--text);display:grid;place-items:center;
+  font-size:16px;cursor:pointer;transition:transform .2s ease;
 }
-.brand h1{font-size:15px;font-weight:800;letter-spacing:.4px}
-.brand p{font-size:10px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.theme-btn{
-  width:38px;height:38px;border-radius:50%;border:1px solid var(--border);
-  background:var(--surface-2);color:var(--text);font-size:16px;cursor:pointer;flex-shrink:0;
+.icon-btn:hover{transform:scale(1.06)}
+
+.nav-menu{
+  display:none;position:absolute;top:64px;right:0;width:230px;border-radius:22px;padding:10px;
+  background:var(--surface-strong);backdrop-filter:blur(22px);border:1px solid var(--border);
+  box-shadow:var(--shadow);animation:fadeSlide .2s ease;
+}
+.nav-menu.active{display:block}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.nav-menu a{
+  display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);
+  font-size:14px;font-weight:600;padding:10px 12px;border-radius:14px;
+}
+.nav-menu a:hover{background:rgba(125,211,252,.14);color:var(--accent)}
+.nav-menu a.nav-support{
+  margin-top:6px;background:rgba(0,132,255,.16);color:#60a5fa;border:1px solid rgba(0,132,255,.32);
 }
 
-.card{
-  max-width:680px;margin:0 auto;padding:34px 24px;border-radius:32px;
-  background:var(--surface);border:1px solid var(--border);backdrop-filter:blur(22px);
-  box-shadow:var(--shadow);text-align:center;
-}
-.status-pill{
-  display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
-  background:var(--pill-bg);color:var(--pill-text);font-size:11.5px;font-weight:700;
-  letter-spacing:.9px;text-transform:uppercase;margin-bottom:22px;
-}
-.pulse{width:7px;height:7px;border-radius:50%;background:var(--accent-2);animation:pulse 1.6s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(192,132,252,.6)}70%{box-shadow:0 0 0 8px rgba(192,132,252,0)}100%{box-shadow:0 0 0 0 rgba(192,132,252,0)}}
+.wrap{max-width:960px;margin:0 auto}
 
-.wrench-wrap{
-  width:88px;height:88px;margin:0 auto 22px;border-radius:26px;
-  background:var(--surface-2);border:1px solid var(--border);display:grid;place-items:center;
-  font-size:36px;box-shadow:0 12px 30px rgba(0,0,0,.16);
+/* Hero */
+.hero{text-align:center;padding:28px 16px 22px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--border);color:var(--muted);
+  font-size:12.5px;font-weight:600;margin-bottom:18px;backdrop-filter:blur(12px);
 }
-.kicker{font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:8px;font-weight:700}
-h2{font-size:clamp(28px,6vw,42px);line-height:1.15;font-weight:800;margin-bottom:14px}
-h2 span{background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{max-width:520px;margin:0 auto 26px;color:var(--muted);font-size:15px;line-height:1.85}
+.hero h1{font-size:clamp(30px,6vw,50px);line-height:1.2;font-weight:700;margin-bottom:14px}
+.aurora-text{
+  background:linear-gradient(120deg,var(--accent),var(--accent-2),var(--accent-3),var(--accent));
+  background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 7s linear infinite;
+}
+@keyframes shine{to{background-position:220% center}}
+.hero p{max-width:580px;margin:0 auto 22px;color:var(--muted);font-size:15px;line-height:1.85}
 
-.timer-box{
-  background:var(--surface-2);border:1px solid var(--border);border-radius:24px;
-  padding:20px 16px;margin-bottom:24px;
+/* Quick-Jump Dock */
+.premium-dock{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+  margin:0 auto 24px;padding:7px;max-width:640px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--border);backdrop-filter:blur(18px);box-shadow:var(--shadow);
 }
-.timer-label{font-size:12.5px;color:var(--muted);font-weight:700;margin-bottom:12px}
-.timer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:420px;margin:0 auto}
-.time-cell{
-  background:var(--bg);border:1px solid var(--border);border-radius:18px;padding:14px 8px;
+.dock-item{
+  display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;
+  text-decoration:none;color:var(--text);font-size:13.5px;font-weight:700;
+  transition:transform .2s ease,background .2s ease,color .2s ease;
 }
-.time-num{font-size:clamp(26px,6vw,34px);font-weight:800;line-height:1;color:var(--accent)}
-.time-unit{font-size:11px;color:var(--muted);margin-top:6px;font-weight:700;letter-spacing:.6px}
+.dock-item:hover,.dock-item.active{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:var(--btn-text);transform:translateY(-1px);
+}
+.dock-item.support-link{
+  background:rgba(0,132,255,.16);color:#60a5fa;border:1px solid rgba(0,132,255,.35);
+}
+.dock-item.support-link:hover{background:#0084FF;color:#fff}
 
-.section-title{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:12px;text-align:left}
-.features-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:22px;text-align:left}
-.feat{
-  background:var(--surface-2);border:1px solid var(--border);border-radius:20px;padding:14px 15px;
-}
-.feat strong{display:block;font-size:14px;margin-bottom:4px;color:var(--text)}
-.feat span{display:block;font-size:12.5px;color:var(--muted);line-height:1.55}
-
-.whisper{
-  background:var(--surface-2);border:1px solid var(--border);border-radius:24px;
-  padding:20px 18px;margin-bottom:24px;
-}
-.whisper small{display:block;font-size:11px;letter-spacing:1.5px;color:var(--accent-2);font-weight:800;margin-bottom:8px}
-.whisper p{font-size:15.5px;font-weight:700;line-height:1.7;margin-bottom:14px}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:12px 20px;border-radius:16px;border:none;font-family:inherit;
-  font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;
-  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--btn-text);
-  transition:transform .2s ease;
+  padding:14px 26px;border-radius:999px;font-size:15px;font-weight:700;
+  font-family:inherit;cursor:pointer;text-decoration:none;border:none;
+  transition:transform .22s ease,box-shadow .22s ease;
 }
-.btn:hover{transform:translateY(-2px)}
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:var(--btn-text);box-shadow:0 12px 28px rgba(37,99,235,.22);
+}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--border);backdrop-filter:blur(12px)}
+.btn-support{background:rgba(0,132,255,.16);color:#60a5fa;border:1px solid rgba(0,132,255,.35)}
+.btn-support:hover{background:#0084FF;color:#fff;transform:translateY(-2px)}
 
-.meta-foot{
-  border-top:1px solid var(--border);padding-top:20px;display:flex;flex-direction:column;gap:10px;
-  font-size:13px;color:var(--muted);
+/* Bento Grid */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:12px}
+.card{
+  position:relative;background:var(--surface);backdrop-filter:blur(20px) saturate(150%);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);border:1px solid var(--border);
+  border-radius:28px;padding:24px;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.12);
+  transition:transform .25s ease;overflow:hidden;
 }
-.dev-line strong{color:var(--text)}
-.badges-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;align-items:center}
-.credit-pill{
-  display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;
-  background:var(--surface-2);border:1px solid var(--border);font-size:12px;font-weight:700;color:var(--text);
+.card::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--rim);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.7;
 }
-.copy-line{font-size:12px;color:var(--muted)}
+.card:hover{transform:translateY(-3px)}
+.span-2{grid-column:span 2}
+.span-3{grid-column:span 3}
+.card-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--accent);margin-bottom:10px}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:14px;line-height:1.78}
+.stat-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:13px;color:var(--muted);font-weight:600}
 
-.messenger-fab{
-  position:fixed;right:18px;bottom:20px;z-index:999;
-  display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:999px;
-  background:#0084FF;color:#fff;text-decoration:none;font-weight:800;font-size:13.5px;
-  box-shadow:0 14px 34px rgba(0,132,255,.42);transition:transform .22s ease;
-}
-.messenger-fab:hover{transform:translateY(-3px) scale(1.03)}
+.inst-box{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.institute-logo{width:76px;height:76px;border-radius:50%;object-fit:contain;background:var(--bg);border:1px solid var(--border);padding:4px;flex-shrink:0}
 
-@media(max-width:600px){
-  .features-grid{grid-template-columns:1fr}
-  .messenger-fab span{display:none}
-  .messenger-fab{width:54px;height:54px;padding:0;justify-content:center;border-radius:50%}
+.dev-card{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.dev-photo{width:88px;height:88px;border-radius:26px;object-fit:cover;border:2px solid var(--border);flex-shrink:0}
+.dev-meta{flex:1;min-width:220px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{padding:5px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--border);font-size:12px;font-weight:600;color:var(--muted)}
+
+.support-card{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+
+/* Department Selection Modal */
+.dept-modal{
+  position:fixed;inset:0;z-index:2500;display:none;align-items:center;justify-content:center;
+  padding:20px;background:rgba(3,6,15,.72);backdrop-filter:blur(12px);
+}
+.dept-modal.active{display:flex;animation:fadeSlide .2s ease}
+.dept-card{
+  width:100%;max-width:440px;background:var(--surface-strong);border:1px solid var(--border);
+  border-radius:28px;padding:26px 22px;box-shadow:var(--shadow);text-align:center;
+}
+.dept-card .card-tag{margin-bottom:6px}
+.dept-card h3{font-size:21px;margin-bottom:6px}
+.dept-card p{color:var(--muted);font-size:13.5px;margin-bottom:18px;line-height:1.6}
+.dept-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.dept-btn{
+  padding:13px 10px;border-radius:16px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text);font-family:inherit;
+  font-size:15px;font-weight:700;cursor:pointer;transition:transform .18s ease,border-color .18s ease,background .18s ease;
+}
+.dept-btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.dept-btn.selected{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:var(--btn-text);border-color:transparent;box-shadow:0 10px 22px rgba(56,189,248,.24);
+}
+.dept-actions{display:flex;gap:10px}
+.dept-actions .btn{flex:1;padding:12px 16px;font-size:14px}
+
+/* Full-screen Chat Stage */
+.chat-screen{position:fixed;inset:0;height:100dvh;background:var(--bg);z-index:2000;display:none;flex-direction:column}
+.chat-screen.active{display:flex;animation:screenIn .24s ease}
+@keyframes screenIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.chat-top-bar{background:var(--surface-strong);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chat-top-left{display:flex;align-items:center;gap:10px;min-width:0}
+.back-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:20px;font-weight:700;display:grid;place-items:center;cursor:pointer;flex-shrink:0}
+.peer-avatar{width:40px;height:40px;border-radius:50%;background:rgba(125,211,252,.18);color:var(--accent);font-weight:700;font-size:12px;display:grid;place-items:center;position:relative;flex-shrink:0}
+.peer-avatar::after{content:"";position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;background:#f59e0b;border:2px solid var(--surface-strong)}
+.peer-avatar.matched::after{background:#16a34a}
+.peer-meta{min-width:0}
+.peer-title{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.peer-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.peer-sub.typing-active{color:var(--accent);font-weight:600}
+.chat-top-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.chat-mini-btn{padding:7px 12px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.chat-mini-btn.danger{background:rgba(239,68,68,.16);color:#f87171;border-color:rgba(239,68,68,.35)}
+
+.chat-body{flex:1;position:relative;overflow:hidden;display:flex;flex-direction:column;transition:opacity .26s ease,transform .26s cubic-bezier(.22,.9,.35,1)}
+.chat-body.chat-switching{opacity:0;transform:translateX(-18px) scale(.985)}
+.connecting-stage{flex:1;display:none;align-items:center;justify-content:center;padding:24px}
+.connecting-stage.active{display:flex}
+.connecting-card{width:100%;max-width:360px;background:var(--surface);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:26px;padding:34px 24px;text-align:center;box-shadow:var(--shadow)}
+.radar-wrap{position:relative;width:82px;height:82px;margin:0 auto 20px;display:grid;place-items:center}
+.radar-ring{position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent);opacity:0;animation:radarPulse 2.1s infinite ease-out}
+.radar-ring:nth-child(2){animation-delay:1.05s}
+@keyframes radarPulse{0%{transform:scale(.65);opacity:.65}100%{transform:scale(1.55);opacity:0}}
+.radar-core{width:64px;height:64px;border-radius:50%;background:rgba(125,211,252,.16);color:var(--accent);display:grid;place-items:center;font-size:20px;font-weight:700;position:relative;z-index:2}
+.connecting-title{font-size:20px;font-weight:700;margin-bottom:6px}
+.connecting-sub{font-size:14px;color:var(--muted);margin-bottom:24px}
+.connecting-actions{display:flex;justify-content:center;gap:10px}
+.stage-btn{padding:11px 22px;border-radius:14px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.stage-btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--btn-text);border:none}
+
+.chat-messages{flex:1;overflow-y:auto;padding:16px 14px 10px;display:none;flex-direction:column;gap:12px}
+.chat-messages.active{display:flex}
+
+/* Slow Smooth Message Send & Receive Animations */
+.msg-row{display:flex;flex-direction:column;max-width:84%;position:relative;animation:msgPopIn .52s cubic-bezier(.16,1,.3,1) both}
+.msg-row.me{align-self:flex-end;align-items:flex-end;animation-name:msgSendIn}
+.msg-row.stranger{align-self:flex-start;align-items:flex-start}
+@keyframes msgSendIn{0%{opacity:0;transform:translateY(18px) translateX(10px) scale(.94)}100%{opacity:1;transform:translateY(0) translateX(0) scale(1)}}
+@keyframes msgPopIn{0%{opacity:0;transform:translateY(16px) translateX(-8px) scale(.95)}100%{opacity:1;transform:translateY(0) translateX(0) scale(1)}}
+
+/* Swipe-to-Reply */
+.msg-swipe-wrap{position:relative;display:flex;align-items:center;max-width:100%;touch-action:pan-y}
+.swipe-reply-cue{position:absolute;right:-38px;width:30px;height:30px;border-radius:50%;background:var(--sys-bg);color:var(--sys-text);display:grid;place-items:center;font-size:14px;font-weight:700;opacity:0;transform:scale(.65);transition:opacity .12s ease,transform .12s ease;pointer-events:none}
+.swipe-reply-cue.ready{background:var(--accent);color:var(--btn-text)}
+.msg{padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.58;word-break:break-word;cursor:grab;user-select:none;transition:transform .22s cubic-bezier(.22,.9,.35,1)}
+.msg.dragging{transition:none;cursor:grabbing}
+.msg.me{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--btn-text);border-bottom-right-radius:5px;font-weight:600}
+.msg.stranger{background:var(--msg-in);color:var(--text);border:1px solid var(--border);border-bottom-left-radius:5px}
+.msg.system{align-self:center;background:var(--sys-bg);color:var(--sys-text);font-size:12.5px;padding:6px 14px;border-radius:999px;cursor:default}
+
+.msg-reply-quote{font-size:12px;padding:6px 9px;border-radius:10px;margin-bottom:6px;border-left:3px solid currentColor;opacity:.92;max-width:100%;overflow:hidden}
+.msg-reply-quote strong{display:block;font-size:11px}
+.msg-reply-quote span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Reaction Picker & Pills */
+.reaction-picker{display:flex;align-items:center;gap:4px;background:var(--surface-strong);backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:999px;padding:5px 9px;box-shadow:var(--shadow);margin-bottom:6px;opacity:0;transform:translateY(8px) scale(.84);pointer-events:none;transition:opacity .2s ease,transform .32s cubic-bezier(.34,1.56,.64,1);z-index:10}
+.reaction-picker.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.react-choice{background:none;border:none;padding:4px 5px;border-radius:999px;cursor:pointer;display:grid;place-items:center;transition:transform .22s cubic-bezier(.34,1.56,.64,1)}
+.react-choice:hover{transform:translateY(-5px) scale(1.34)}
+.msg-reactions{display:flex;flex-wrap:wrap;gap:5px;margin-top:-7px;padding:0 6px;z-index:2}
+.reaction-pill{display:inline-flex;align-items:center;gap:4px;background:var(--surface-strong);border:1px solid var(--border);border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700;animation:reactionSpring .34s cubic-bezier(.34,1.56,.64,1)}
+@keyframes reactionSpring{0%{opacity:0;transform:scale(.35) translateY(6px)}65%{opacity:1;transform:scale(1.16) translateY(-1px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+
+/* Unique Seen Badge */
+.msg-meta{margin-top:4px;padding:0 3px;display:flex;align-items:center;justify-content:flex-end}
+.status-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--muted);padding:2px 8px;border-radius:999px;background:var(--surface)}
+.status-badge.seen{position:relative;overflow:hidden;color:var(--accent);border:1px solid var(--border);animation:seenPop .36s cubic-bezier(.34,1.56,.64,1)}
+.seen-dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+@keyframes seenPop{0%{opacity:0;transform:scale(.75) translateY(3px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+
+/* Typing & Reply Bar */
+.typing-indicator{display:none;align-items:center;gap:8px;padding:6px 16px 8px;font-size:12.5px;color:var(--muted);font-weight:600}
+.typing-indicator.active{display:flex}
+.typing-dots{display:inline-flex;gap:4px;background:var(--surface);border:1px solid var(--border);padding:7px 11px;border-radius:16px}
+.typing-dots span{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:typingBounce 1.2s infinite ease-in-out}
+.typing-dots span:nth-child(2){animation-delay:.18s}
+.typing-dots span:nth-child(3){animation-delay:.36s}
+@keyframes typingBounce{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+
+.reply-preview-bar{display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);border-top:1px solid var(--border);padding:8px 14px}
+.reply-preview-bar.active{display:flex}
+.reply-preview-content{min-width:0;border-left:3px solid var(--accent);padding-left:9px}
+.reply-preview-content strong{display:block;font-size:12px;color:var(--accent)}
+.reply-preview-content span{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reply-cancel-btn{width:26px;height:26px;border-radius:50%;border:none;background:var(--sys-bg);color:var(--sys-text);font-weight:700;cursor:pointer}
+
+.chat-form{display:flex;gap:8px;padding:10px 14px 12px;background:var(--surface-strong);border-top:1px solid var(--border)}
+.chat-form input{flex:1;padding:12px 15px;border-radius:16px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:15px;font-family:inherit;outline:none}
+.chat-form button{padding:0 20px;border-radius:16px;border:none;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--btn-text);font-weight:700;cursor:pointer;font-family:inherit}
+.chat-form button:disabled,.chat-form input:disabled{opacity:.5;cursor:not-allowed}
+
+.toast-box{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--surface-strong);color:var(--text);padding:13px 20px;border-radius:16px;font-size:13.5px;font-weight:600;border:1px solid var(--border);box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:all .3s ease;z-index:3000}
+.toast-box.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:42px;line-height:1.9}
+footer a{color:var(--text);text-decoration:none;margin:0 8px;font-weight:600}
+
+@media(max-width:720px){
+  .bento{grid-template-columns:1fr}
+  .span-2,.span-3{grid-column:span 1}
+  .brand p{display:none}
+  .dev-card,.inst-box,.support-card{flex-direction:column;text-align:center}
+  .chips{justify-content:center}
 }
 </style>
 </head>
@@ -168,143 +360,764 @@ h2 span{background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit
 <div class="aurora" aria-hidden="true">
   <div class="orb one"></div>
   <div class="orb two"></div>
+  <div class="orb three"></div>
 </div>
 
-<header class="topbar">
-  <div class="brand">
-    <img class="brand-logo" src="./institute-logo.png" alt="FPI Logo" onerror="this.outerHTML='<div class=&quot;brand-fallback&quot;>FPI</div>';">
+<div class="top-bar-wrap">
+  <header>
+    <div class="brand">
+      <img class="logo" src="./institute-logo.png" alt="FPI Logo" onerror="this.onerror=null;this.src='https://placehold.co/80x80/0d1326/7dd3fc?text=FPI';">
+      <div>
+        <h2>FPI Strangers</h2>
+        <p>ফেনী পলিটেকনিক ইনস্টিটিউটের অচেনা আড্ডা</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="live-pill"><span class="dot-online"></span><span id="headerOnlineCount">0</span> live</span>
+      <button type="button" class="icon-btn" id="themeToggle" title="Switch Theme" aria-label="Switch theme">☀️</button>
+      <button type="button" class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">⋮</button>
+    </div>
+    <nav class="nav-menu" id="navMenu">
+      <a href="#home">🏠 Home</a>
+      <a href="#chat">💬 Stranger Chat</a>
+      <a href="#institute">🎓 Institute Info</a>
+      <a href="#developer">👨‍💻 Developer</a>
+      <a class="nav-support" href="https://m.me/t4mimmmah" target="_blank" rel="noopener noreferrer">🛟 Live Support</a>
+    </nav>
+  </header>
+</div>
+
+<main class="wrap" id="home">
+  <section class="hero">
+    <div class="eyebrow">✦ FPI Anonymous Campus Vibe</div>
+    <h1>নতুন পরিচয়, <span class="aurora-text">পুরোনো ক্যাম্পাস</span><br>আর ননস্টপ আড্ডা।</h1>
+    <p>নাম বা প্রোফাইল ছাড়াই এক ক্লিকে যুক্ত হও ফেনী পলিটেকনিক ইনস্টিটিউটের অচেনা শিক্ষার্থীদের সাথে।</p>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
+      <button type="button" class="btn btn-primary" id="heroStartBtn">💬 এখনই চ্যাট শুরু করো</button>
+      <a href="#developer" class="btn btn-ghost">👨‍💻 Developer</a>
+      <a href="https://m.me/t4mimmmah" target="_blank" rel="noopener noreferrer" class="btn btn-support">🛟 Live Support</a>
+    </div>
+  </section>
+
+  <nav class="premium-dock" aria-label="Quick sections">
+    <a class="dock-item active" href="#chat">💬 Chat</a>
+    <a class="dock-item" href="#institute">🎓 Institute</a>
+    <a class="dock-item" href="#developer">👨‍💻 Developer</a>
+    <a class="dock-item support-link" href="https://m.me/t4mimmmah" target="_blank" rel="noopener noreferrer">🛟 Live Support</a>
+  </nav>
+
+  <section class="bento">
+    <div class="card span-2" id="chat">
+      <span class="card-tag">LIVE CAMPUS CHAT</span>
+      <h3>র‍্যান্ডম ম্যাচমেকিং</h3>
+      <p>পরিচয় গোপন রেখে কথা বলুন, মনের কথা ভাগ করে নিন অচেনা কারও সঙ্গে। কোনো পরিচয়ের বাধা ছাড়াই নতুন মানুষের সঙ্গে যুক্ত হোন, গড়ে তুলুন নতুন বন্ধুত্ব আর উপভোগ করুন এক ভিন্নধর্মী কথোপকথনের অভিজ্ঞতা। এখানে প্রতিটি নতুন ম্যাচ মানেই নতুন একজন মানুষ, নতুন গল্প আর নতুন কিছু মুহূর্ত!</p>
+      <div class="stat-row">
+        <span>🟢 <span id="onlineCount">0</span> অনলাইন</span>
+        <span>⏳ <span id="waitingCount">0</span> অপেক্ষায়</span>
+        <span>🎓 ডিপার্টমেন্ট: <strong id="selectedDeptBadge">নির্বাচিত নয়</strong></span>
+      </div>
+      <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;">
+        <button type="button" class="btn btn-primary" id="findMatchBtn">🚀 এখনই চ্যাটে যুক্ত হন</button>
+        <button type="button" class="btn btn-ghost" id="changeDeptBtn">🔄 ডিপার্টমেন্ট বদলান</button>
+      </div>
+    </div>
+
+    <div class="card" id="institute">
+      <span class="card-tag">INSTITUTE INFO</span>
+      <div class="inst-box">
+        <img class="institute-logo" src="./institute-logo.png" alt="FPI Logo" onerror="this.onerror=null;this.src='https://placehold.co/150x150/0d1326/7dd3fc?text=FPI';">
+        <div>
+          <h3>Feni Government Polytechnic Institute</h3>
+          <p>ফেনী পলিটেকনিক ইনস্টিটিউট বাংলাদেশের একটি সুপরিচিত সরকারি কারিগরি শিক্ষাপ্রতিষ্ঠান। ১৯৬৪ সালে প্রতিষ্ঠিত এই প্রতিষ্ঠানটি দক্ষ ও যোগ্য ডিপ্লোমা প্রকৌশলী তৈরিতে গুরুত্বপূর্ণ ভূমিকা পালন করে আসছে। এখানে বিভিন্ন প্রযুক্তি বিভাগে শিক্ষার্থীদের হাতে-কলমে কারিগরি শিক্ষা প্রদান করা হয়। এটি ফেনী জেলার অন্যতম গুরুত্বপূর্ণ শিক্ষা প্রতিষ্ঠান।</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card span-3 dev-card" id="developer">
+      <img class="dev-photo" src="./developer.jpg" alt="Al Samir Tamim" onerror="this.onerror=null;this.src='https://placehold.co/160x160/0d1326/7dd3fc?text=AS';">
+      <div class="dev-meta">
+        <span class="card-tag">DEVELOPER</span>
+        <h3>Al Samir Tamim</h3>
+        <p>Power Technology student at Feni Government Polytechnic Institute. Passionate about Web Design, Technology, and Digital Creativity.</p>
+        <div class="chips">
+          <span class="chip">HTML / CSS</span>
+          <span class="chip">Supabase Realtime</span>
+          <span class="chip">UI Design</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card span-3 support-card" id="support">
+      <div>
+        <span class="card-tag">LIVE SUPPORT</span>
+        <h3>সাহায্য বা রিপোর্ট দরকার?</h3>
+        <p>চ্যাট নিয়ে কোনো সমস্যা, বাগ বা ফিডব্যাক থাকলে সরাসরি Messenger-এ Live Support-এ যোগাযোগ করুন।</p>
+      </div>
+      <a href="https://m.me/t4mimmmah" target="_blank" rel="noopener noreferrer" class="btn btn-support">
+        💬 Live Support (Messenger)
+      </a>
+    </div>
+  </section>
+
+  <footer>
     <div>
-      <h1>FPI STRANGERS</h1>
-      <p>System Update &amp; Maintenance</p>
+      <a href="#home">Home</a>
+      <a href="#chat">Chat</a>
+      <a href="#institute">Institute</a>
+      <a href="#developer">Developer</a>
+      <a href="https://m.me/t4mimmmah" target="_blank" rel="noopener noreferrer">Live Support</a>
     </div>
-  </div>
-  <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch theme">☀️</button>
-</header>
-
-<main class="card">
-  <div class="status-pill"><span class="pulse"></span> System Update in Progress</div>
-  <div class="wrench-wrap" aria-hidden="true">🛠️</div>
-
-  <div class="kicker">Good things take a little time</div>
-  <h2>A sharper chapter <span>is on its way.</span></h2>
-  <p class="lead">
-    একটু বিরতি, আরও স্মুথ অভিজ্ঞতার প্রস্তুতি। নতুন সব চ্যাট-ফিচার, ডিপার্টমেন্ট সিংক ও স্টেবিলিটি ফিক্সসহ সাজছে <strong>FPI Strangers</strong>।
-  </p>
-
-  <section class="timer-box" aria-live="polite">
-    <div class="timer-label" id="timerHeading">ওয়েবসাইট খোলার সম্ভাব্য সময়: আগামীকাল রাত ৮:০০টা (BDT)</div>
-    <div class="timer-grid">
-      <div class="time-cell">
-        <div class="time-num" id="hoursLeft">00</div>
-        <div class="time-unit">HOURS</div>
-      </div>
-      <div class="time-cell">
-        <div class="time-num" id="minutesLeft">00</div>
-        <div class="time-unit">MINUTES</div>
-      </div>
-      <div class="time-cell">
-        <div class="time-num" id="secondsLeft">00</div>
-        <div class="time-unit">SECONDS</div>
-      </div>
-    </div>
-  </section>
-
-  <div class="section-title">✦ What’s New in Chat</div>
-  <section class="features-grid">
-    <div class="feat">
-      <strong>↩️ Swipe-to-Reply</strong>
-      <span>যেকোনো মেসেজ বামে টেনে তাৎক্ষণিক রিপ্লাই ও কোট প্রিভিউ।</span>
-    </div>
-    <div class="feat">
-      <strong>✨ Smart Reactions</strong>
-      <span>মেসেজে ট্যাপ করে Twemoji রিঅ্যাকশন পিকার ও লাইভ কাউন্ট।</span>
-    </div>
-    <div class="feat">
-      <strong>🎓 Peer Dept Sync</strong>
-      <span>ম্যাচ হলে অপর পাশের ডিপার্টমেন্ট অনুযায়ী FPI [Dept] Stranger।</span>
-    </div>
-    <div class="feat">
-      <strong>👁️ Seen &amp; Session Guard</strong>
-      <span>রিয়েল-টাইম Seen ব্যাজ, Typing ইন্ডিকেটর ও ক্লিয়ার Back/Re-enter।</span>
-    </div>
-  </section>
-
-  <section class="whisper">
-    <small>✦ STRANGER’S WHISPER</small>
-    <p id="whisperText">“যদি কেউ তোমার নাম না জানতো, তাহলে কোন সত্যটা সবার আগে বলতে?”</p>
-    <button type="button" class="btn" id="whisperBtn">একটি অজানা প্রশ্ন / Random Thought</button>
-  </section>
-
-  <footer class="meta-foot">
-    <div class="dev-line">Developer: <strong>Al Samir Tamim</strong> · FPI</div>
-    <div class="badges-row">
-      <span class="credit-pill">
-        <svg width="18" height="12" viewBox="0 0 64 40" fill="none" aria-hidden="true">
-          <path d="M44.5 34.5H59c1.7 0 3-1.3 3-3 0-6.2-4.6-11.3-10.6-12.1-1.9-7.9-9-13.8-17.5-13.8-7.4 0-13.8 4.5-16.5 11-1.3-.4-2.7-.6-4.1-.6C8.1 16.9 2 23 2 30.5c0 2.2 1.8 4 4 4h38.5z" fill="#F38020"/>
-        </svg>
-        Cloudflare Workers
-      </span>
-      <span class="credit-pill">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.02c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.07.78 2.16v3.2c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
-        </svg>
-        Built &amp; Maintained via GitHub
-      </span>
-    </div>
-    <div class="copy-line">© 2026 FPI Strangers · Al Samir Tamim · GitHub Repository Copyright</div>
+    <p>© 2026 FPI Strangers · Independent student-focused platform</p>
   </footer>
 </main>
 
-<a class="messenger-fab" href="https://m.me/t4mimmmah" target="_blank" rel="noopener noreferrer" aria-label="Messenger Helpline">
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.2 5.42 3.15 7.16.16.15.26.35.27.57l.05 1.78c.02.57.61.94 1.13.7l1.98-.88c.17-.08.36-.1.54-.05.98.27 2.02.42 3.02.42 5.64 0 10-4.13 10-9.7S17.64 2 12 2zm1 13.06-2.54-2.71-4.96 2.71 5.46-5.79 2.6 2.71 4.9-2.71-5.46 5.79z"/>
-  </svg>
-  <span>Helpline</span>
-</a>
+<!-- Department Selection Modal -->
+<div class="dept-modal" id="deptModal" role="dialog" aria-modal="true" aria-labelledby="deptModalTitle">
+  <div class="dept-card">
+    <span class="card-tag">DEPARTMENT SELECT</span>
+    <h3 id="deptModalTitle">আপনি কোন ডিপার্টমেন্টের শিক্ষার্থী?</h3>
+    <p>আপনার ডিপার্টমেন্ট বেছে নিন—চ্যাটে ম্যাচ হলে অপর পাশের ডিপার্টমেন্ট এখানে দেখাবে।</p>
+    <div class="dept-grid" id="deptGrid">
+      <button type="button" class="dept-btn" data-dept="CST">CST</button>
+      <button type="button" class="dept-btn" data-dept="PT">PT</button>
+      <button type="button" class="dept-btn" data-dept="ART">ART</button>
+      <button type="button" class="dept-btn" data-dept="MT">MT</button>
+      <button type="button" class="dept-btn" data-dept="ET">ET</button>
+      <button type="button" class="dept-btn" data-dept="CT">CT</button>
+    </div>
+    <div class="dept-actions">
+      <button type="button" class="btn btn-ghost" id="deptCancelBtn">বাতিল</button>
+      <button type="button" class="btn btn-primary" id="deptConfirmBtn" disabled>চ্যাটে যুক্ত হন</button>
+    </div>
+  </div>
+</div>
+
+<!-- Full-Screen Chat Stage -->
+<div class="chat-screen" id="chatScreen" role="dialog" aria-modal="true" aria-label="Stranger Chat Screen">
+  <div class="chat-top-bar">
+    <div class="chat-top-left">
+      <button type="button" class="back-btn" id="backBtn" aria-label="Back">‹</button>
+      <div class="peer-avatar" id="peerAvatar">?</div>
+      <div class="peer-meta">
+        <div class="peer-title" id="chatStatus">FPI Stranger</div>
+        <div class="peer-sub" id="chatSubStatus">Looking for an online stranger</div>
+      </div>
+    </div>
+    <div class="chat-top-right">
+      <span class="live-pill"><span class="dot-online"></span><span id="screenOnlineCount">1</span></span>
+      <button type="button" class="chat-mini-btn" id="nextBtn">Next</button>
+      <button type="button" class="chat-mini-btn danger" id="leaveBtn">Leave</button>
+    </div>
+  </div>
+
+  <div class="chat-body" id="chatBody">
+    <div class="connecting-stage active" id="connectingStage">
+      <div class="connecting-card">
+        <div class="radar-wrap">
+          <span class="radar-ring"></span>
+          <span class="radar-ring"></span>
+          <div class="radar-core">((o))</div>
+        </div>
+        <div class="connecting-title" id="connectingTitle">Connecting with a stranger...</div>
+        <div class="connecting-sub" id="connectingSub">1 person online right now</div>
+        <div class="connecting-actions">
+          <button type="button" class="stage-btn" id="cancelMatchBtn">Cancel</button>
+          <button type="button" class="stage-btn primary" id="retryMatchBtn" style="display:none;">Try Again</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="chatMessages"></div>
+
+    <div class="typing-indicator" id="typingIndicator" aria-live="polite">
+      <div class="typing-dots"><span></span><span></span><span></span></div>
+      <span>Stranger is typing...</span>
+    </div>
+  </div>
+
+  <div class="reply-preview-bar" id="replyPreviewBar">
+    <div class="reply-preview-content">
+      <strong id="replyPreviewAuthor">Replying to Stranger</strong>
+      <span id="replyPreviewText"></span>
+    </div>
+    <button type="button" class="reply-cancel-btn" id="replyCancelBtn" aria-label="Cancel reply">×</button>
+  </div>
+
+  <form class="chat-form" id="chatForm">
+    <input type="text" id="msgInput" placeholder="একটি বার্তা লিখুন (মেসেজ বামে টেনে reply)..." maxlength="500" autocomplete="off" disabled>
+    <button type="submit" id="sendBtn" disabled>পাঠান</button>
+  </form>
+</div>
+
+<div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
 
 <script>
 const root = document.documentElement;
-const themeBtn = document.getElementById("themeBtn");
-function setTheme(t) {
-  root.setAttribute("data-theme", t);
-  localStorage.setItem("fpi-update-theme", t);
-  themeBtn.textContent = t === "dark" ? "☀️" : "🌙";
+const themeToggle = document.getElementById("themeToggle");
+const menu = document.getElementById("navMenu");
+const menuBtn = document.getElementById("menuBtn");
+const toastBox = document.getElementById("toastBox");
+let toastTimer;
+
+function applyTheme(theme) {
+  root.setAttribute("data-theme", theme);
+  root.style.colorScheme = theme;
+  localStorage.setItem("fpi-theme", theme);
+  themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
 }
-setTheme(localStorage.getItem("fpi-update-theme") || "dark");
-themeBtn.addEventListener("click", () => setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+applyTheme(localStorage.getItem("fpi-theme") || "dark");
+themeToggle.addEventListener("click", () => {
+  applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+});
 
-const TARGET_ISO = "2026-12-27T20:00:00+06:00";
-const targetMs = new Date(TARGET_ISO).getTime();
-const hEl = document.getElementById("hoursLeft");
-const mEl = document.getElementById("minutesLeft");
-const sEl = document.getElementById("secondsLeft");
-const headingEl = document.getElementById("timerHeading");
+menuBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  const open = !menu.classList.contains("active");
+  menu.classList.toggle("active", open);
+  menuBtn.setAttribute("aria-expanded", String(open));
+});
+menu.querySelectorAll("a[href^='#']").forEach((a) => a.addEventListener("click", () => {
+  menu.classList.remove("active");
+  menuBtn.setAttribute("aria-expanded", "false");
+}));
+document.addEventListener("click", (e) => {
+  if (!menu.contains(e.target) && !menuBtn.contains(e.target)) {
+    menu.classList.remove("active");
+    menuBtn.setAttribute("aria-expanded", "false");
+  }
+});
 
-function tickTimer() {
-  const diff = Math.max(0, targetMs - Date.now());
-  const totalSec = Math.floor(diff / 1000);
-  const h = Math.floor(totalSec / 3600);
-  const m = Math.floor((totalSec % 3600) / 60);
-  const s = totalSec % 60;
-  hEl.textContent = String(h).padStart(2, "0");
-  mEl.textContent = String(m).padStart(2, "0");
-  sEl.textContent = String(s).padStart(2, "0");
-  if (diff === 0) headingEl.textContent = "ওয়েবসাইট লাইভ হওয়ার সময় হয়ে গেছে!";
+const dockItems = [...document.querySelectorAll(".dock-item[href^='#']")];
+dockItems.forEach((a) => a.addEventListener("click", () => {
+  dockItems.forEach((el) => el.classList.remove("active"));
+  a.classList.add("active");
+}));
+
+function showToast(message) {
+  toastBox.textContent = message;
+  toastBox.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastBox.classList.remove("show"), 3200);
 }
-tickTimer();
-setInterval(tickTimer, 1000);
+</script>
 
-const whispers = [
-  "“যদি কেউ তোমার নাম না জানতো, তাহলে কোন সত্যটা সবার আগে বলতে?”",
-  "“ক্যাম্পাসের কোন জায়গাটা সবচেয়ে বেশি মিস করো?”",
-  "“নতুন সেমিস্টারে নিজের জন্য কোন একটা বদল চাও?”",
-  "“অচেনা কারও সাথে কথা বলার সবচেয়ে ভালো টপিক কী?”"
-];
-let wIdx = 0;
-const whisperText = document.getElementById("whisperText");
-document.getElementById("whisperBtn").addEventListener("click", () => {
-  wIdx = (wIdx + 1) % whispers.length;
-  whisperText.textContent = whispers[wIdx];
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const VALID_DEPTS = ["CST", "PT", "ART", "MT", "ET", "CT"];
+const SWIPE_REPLY_THRESHOLD = 52;
+const REACTION_EMOJIS = ["👍", "❤️", "😂", "🔥", "😮", "😢"];
+const TWEMOJI_MAP = { "👍": "1f44d", "❤️": "2764", "😂": "1f602", "🔥": "1f525", "😮": "1f62e", "😢": "1f622" };
+const SUPABASE_URL = "https://gwanitjxrprlubiepxsd.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_PZ0yRVzdJ7je7DCIj3id-A_Yu0T_Osg";
+
+const onlineCountEl = document.getElementById("onlineCount");
+const waitingCountEl = document.getElementById("waitingCount");
+const headerOnlineEl = document.getElementById("headerOnlineCount");
+const screenOnlineCountEl = document.getElementById("screenOnlineCount");
+const selectedDeptBadge = document.getElementById("selectedDeptBadge");
+
+const heroStartBtn = document.getElementById("heroStartBtn");
+const findMatchBtn = document.getElementById("findMatchBtn");
+const changeDeptBtn = document.getElementById("changeDeptBtn");
+
+const deptModal = document.getElementById("deptModal");
+const deptButtons = [...document.querySelectorAll(".dept-btn")];
+const deptCancelBtn = document.getElementById("deptCancelBtn");
+const deptConfirmBtn = document.getElementById("deptConfirmBtn");
+
+const chatScreen = document.getElementById("chatScreen");
+const chatBody = document.getElementById("chatBody");
+const backBtn = document.getElementById("backBtn");
+const peerAvatar = document.getElementById("peerAvatar");
+const chatStatus = document.getElementById("chatStatus");
+const chatSubStatus = document.getElementById("chatSubStatus");
+const connectingStage = document.getElementById("connectingStage");
+const connectingTitle = document.getElementById("connectingTitle");
+const connectingSub = document.getElementById("connectingSub");
+const cancelMatchBtn = document.getElementById("cancelMatchBtn");
+const retryMatchBtn = document.getElementById("retryMatchBtn");
+
+const chatMessages = document.getElementById("chatMessages");
+const typingIndicator = document.getElementById("typingIndicator");
+const replyPreviewBar = document.getElementById("replyPreviewBar");
+const replyPreviewAuthor = document.getElementById("replyPreviewAuthor");
+const replyPreviewText = document.getElementById("replyPreviewText");
+const replyCancelBtn = document.getElementById("replyCancelBtn");
+
+const chatForm = document.getElementById("chatForm");
+const msgInput = document.getElementById("msgInput");
+const sendBtn = document.getElementById("sendBtn");
+const nextBtn = document.getElementById("nextBtn");
+const leaveBtn = document.getElementById("leaveBtn");
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const myId = crypto.randomUUID ? crypto.randomUUID() : `u_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+
+// Refresh করলে প্রতিবার নতুন করে Department সিলেক্ট করতে হবে
+let selectedDept = "";
+let pendingDept = "";
+
+let sessionToken = 0;
+let actionLock = false;
+let switchTimer = null;
+let chatHistoryPushed = false;
+let ignoringNextPop = false;
+
+let currentRoomId = null;
+let peerDept = "";
+let roomChannel = null;
+let isSearching = false;
+let latestOnlineCount = 1;
+let typingTimeout = null;
+let isTypingSent = false;
+let replyTarget = null;
+let unreadStrangerMsgIds = new Set();
+const messageMap = new Map();
+
+function formatPeerLabel(dept) {
+  return VALID_DEPTS.includes(dept) ? `FPI ${dept} Stranger` : "FPI Stranger";
+}
+function syncDeptUI() {
+  selectedDeptBadge.textContent = selectedDept || "নির্বাচিত নয়";
+  deptButtons.forEach((btn) => btn.classList.toggle("selected", btn.dataset.dept === pendingDept));
+  deptConfirmBtn.disabled = !pendingDept;
+}
+syncDeptUI();
+
+function openDeptModal(forcePick = false) {
+  pendingDept = forcePick ? "" : selectedDept;
+  syncDeptUI();
+  deptModal.classList.add("active");
+}
+function closeDeptModal() {
+  deptModal.classList.remove("active");
+}
+
+deptButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    pendingDept = btn.dataset.dept;
+    syncDeptUI();
+  });
+});
+deptCancelBtn.addEventListener("click", closeDeptModal);
+deptModal.addEventListener("click", (e) => {
+  if (e.target === deptModal) closeDeptModal();
+});
+
+function emojiNode(emoji, sizePx = 19) {
+  const code = TWEMOJI_MAP[emoji];
+  const img = document.createElement("img");
+  img.className = "emoji-img";
+  img.alt = emoji;
+  img.style.width = `${sizePx}px`;
+  img.style.height = `${sizePx}px`;
+  img.src = code ? `https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/${code}.svg` : "";
+  return img;
+}
+function makeId() {
+  return crypto.randomUUID ? crypto.randomUUID() : `m_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+}
+function openChatScreen() {
+  chatBody.classList.remove("chat-switching");
+  chatScreen.classList.add("active");
+  document.body.classList.add("chat-locked");
+  if (!chatHistoryPushed) {
+    history.pushState({ fpiChatOpen: true }, "");
+    chatHistoryPushed = true;
+  }
+}
+function closeChatScreen(fromPopState = false) {
+  clearTimeout(switchTimer);
+  actionLock = false;
+  chatBody.classList.remove("chat-switching");
+  chatScreen.classList.remove("active");
+  document.body.classList.remove("chat-locked");
+  if (chatHistoryPushed && !fromPopState) {
+    chatHistoryPushed = false;
+    ignoringNextPop = true;
+    history.back();
+  } else {
+    chatHistoryPushed = false;
+  }
+}
+window.addEventListener("popstate", () => {
+  if (ignoringNextPop) {
+    ignoringNextPop = false;
+    return;
+  }
+  if (chatScreen.classList.contains("active")) {
+    const token = ++sessionToken;
+    closeChatScreen(true);
+    leaveRoom(true, token);
+  } else {
+    chatHistoryPushed = false;
+  }
+});
+function runSwitchAnimation(cb) {
+  clearTimeout(switchTimer);
+  chatBody.classList.add("chat-switching");
+  switchTimer = setTimeout(() => {
+    cb();
+    requestAnimationFrame(() => chatBody.classList.remove("chat-switching"));
+  }, 140);
+}
+function showConnectingCard(title, sub, showRetry = false) {
+  setPeerTyping(false); clearReplyTarget();
+  peerAvatar.classList.remove("matched");
+  peerAvatar.textContent = VALID_DEPTS.includes(peerDept) ? peerDept : "?";
+  chatStatus.textContent = formatPeerLabel(peerDept);
+  connectingTitle.textContent = title; connectingSub.textContent = sub;
+  cancelMatchBtn.style.display = showRetry ? "none" : "inline-flex";
+  retryMatchBtn.style.display = showRetry ? "inline-flex" : "none";
+  connectingStage.classList.add("active"); chatMessages.classList.remove("active");
+}
+function showConversationStage() {
+  peerAvatar.classList.add("matched");
+  peerAvatar.textContent = VALID_DEPTS.includes(peerDept) ? peerDept : "FPI";
+  chatStatus.textContent = formatPeerLabel(peerDept);
+  connectingStage.classList.remove("active"); chatMessages.classList.add("active");
+}
+function scrollToBottom() { chatMessages.scrollTop = chatMessages.scrollHeight; }
+function setPeerTyping(isTyping) {
+  typingIndicator.classList.toggle("active", Boolean(isTyping));
+  if (currentRoomId && !connectingStage.classList.contains("active")) {
+    chatSubStatus.textContent = isTyping ? "Typing..." : "Connected anonymously";
+    chatSubStatus.classList.toggle("typing-active", Boolean(isTyping));
+    if (isTyping) scrollToBottom();
+  }
+}
+function clearReplyTarget() { replyTarget = null; replyPreviewBar.classList.remove("active"); replyPreviewText.textContent = ""; }
+function setReplyTarget(target) {
+  replyTarget = target;
+  replyPreviewAuthor.textContent = target.isMe ? "Replying to yourself" : "Replying to Stranger";
+  replyPreviewText.textContent = target.text;
+  replyPreviewBar.classList.add("active");
+  msgInput.focus();
+}
+function closeAllReactionPickers() { document.querySelectorAll(".reaction-picker.open").forEach((el) => el.classList.remove("open")); }
+function updateReactionsUI(msgId) {
+  const entry = messageMap.get(msgId);
+  if (!entry) return;
+  const wrap = entry.row.querySelector(".msg-reactions");
+  wrap.innerHTML = "";
+  const list = [entry.reactions.my, entry.reactions.peer].filter(Boolean);
+  [...new Set(list)].forEach((emoji) => {
+    const count = list.filter((e) => e === emoji).length;
+    const pill = document.createElement("span");
+    pill.className = "reaction-pill";
+    pill.appendChild(emojiNode(emoji, 15));
+    if (count > 1) { const n = document.createElement("span"); n.textContent = String(count); pill.appendChild(n); }
+    wrap.appendChild(pill);
+  });
+}
+function markLastSentSeen() {
+  const badges = [...document.querySelectorAll(".status-badge")];
+  badges.forEach((b) => { b.classList.remove("seen"); b.textContent = "Sent"; });
+  const last = badges[badges.length - 1];
+  if (!last) return;
+  last.classList.add("seen");
+  last.innerHTML = `<span class="seen-dot"></span><span>Seen</span>`;
+}
+function sendSeenIfVisible() {
+  if (!roomChannel || document.visibilityState !== "visible" || unreadStrangerMsgIds.size === 0) return;
+  const latestId = [...unreadStrangerMsgIds].pop();
+  unreadStrangerMsgIds.clear();
+  roomChannel.send({ type: "broadcast", event: "seen", payload: { from: myId, msgId: latestId } }).catch(() => {});
+}
+function addSystemMessage(text) {
+  const div = document.createElement("div"); div.className = "msg system"; div.textContent = text;
+  chatMessages.appendChild(div); scrollToBottom();
+}
+function attachSwipeToReply(bubble, cue, onTrigger) {
+  let startX = 0, startY = 0, dx = 0, tracking = false, triggered = false, moved = false;
+  bubble.addEventListener("pointerdown", (e) => {
+    if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+    startX = e.clientX; startY = e.clientY; dx = 0; tracking = true; triggered = false; moved = false;
+    bubble.classList.add("dragging"); bubble.setPointerCapture?.(e.pointerId);
+  });
+  bubble.addEventListener("pointermove", (e) => {
+    if (!tracking) return;
+    const deltaX = e.clientX - startX, deltaY = e.clientY - startY;
+    if (!moved && Math.abs(deltaY) > Math.abs(deltaX) && Math.abs(deltaY) > 10) { tracking = false; bubble.classList.remove("dragging"); return; }
+    if (deltaX < -4) {
+      moved = true; dx = Math.max(deltaX, -88);
+      const p = Math.min(Math.abs(dx) / SWIPE_REPLY_THRESHOLD, 1);
+      bubble.style.transform = `translateX(${dx}px)`;
+      cue.style.opacity = String(p); cue.style.transform = `scale(${0.65 + p * 0.4})`;
+      cue.classList.toggle("ready", Math.abs(dx) >= SWIPE_REPLY_THRESHOLD);
+      if (Math.abs(dx) >= SWIPE_REPLY_THRESHOLD && !triggered) { triggered = true; navigator.vibrate?.(12); }
+    }
+  });
+  const finish = (e) => {
+    if (!tracking) return;
+    tracking = false; bubble.classList.remove("dragging"); bubble.releasePointerCapture?.(e.pointerId);
+    const shouldReply = triggered || Math.abs(dx) >= SWIPE_REPLY_THRESHOLD;
+    bubble.style.transform = ""; cue.style.opacity = "0"; cue.style.transform = "scale(.65)"; cue.classList.remove("ready");
+    if (shouldReply) { onTrigger(); return; }
+    if (!moved) {
+      e.stopPropagation();
+      const picker = bubble.closest(".msg-row")?.querySelector(".reaction-picker");
+      if (!picker) return;
+      const open = picker.classList.contains("open");
+      closeAllReactionPickers();
+      if (!open) picker.classList.add("open");
+    }
+  };
+  bubble.addEventListener("pointerup", finish); bubble.addEventListener("pointercancel", finish);
+}
+function addChatMessage({ msgId, text, isMe, replyTo = null }) {
+  const row = document.createElement("div"); row.className = `msg-row ${isMe ? "me" : "stranger"}`;
+  const picker = document.createElement("div"); picker.className = "reaction-picker";
+  REACTION_EMOJIS.forEach((emoji) => {
+    const btn = document.createElement("button"); btn.type = "button"; btn.className = "react-choice";
+    btn.appendChild(emojiNode(emoji, 21));
+    btn.addEventListener("click", async (e) => {
+      e.stopPropagation(); picker.classList.remove("open");
+      const entry = messageMap.get(msgId); if (!entry || !roomChannel) return;
+      entry.reactions.my = entry.reactions.my === emoji ? null : emoji;
+      updateReactionsUI(msgId);
+      await roomChannel.send({ type: "broadcast", event: "react", payload: { from: myId, msgId, emoji: entry.reactions.my } }).catch(() => {});
+    });
+    picker.appendChild(btn);
+  });
+  const swipeWrap = document.createElement("div"); swipeWrap.className = "msg-swipe-wrap";
+  const cue = document.createElement("div"); cue.className = "swipe-reply-cue"; cue.textContent = "↩";
+  const bubble = document.createElement("div"); bubble.className = `msg ${isMe ? "me" : "stranger"}`;
+  if (replyTo?.text) {
+    const q = document.createElement("div"); q.className = "msg-reply-quote";
+    q.innerHTML = `<strong>${replyTo.authorLabel || "Reply"}</strong><span>${replyTo.text}</span>`;
+    bubble.appendChild(q);
+  }
+  const t = document.createElement("div"); t.textContent = text; bubble.appendChild(t);
+  attachSwipeToReply(bubble, cue, () => setReplyTarget({ msgId, text, isMe }));
+  swipeWrap.append(bubble, cue);
+  const reactionsWrap = document.createElement("div"); reactionsWrap.className = "msg-reactions";
+  row.append(picker, swipeWrap, reactionsWrap);
+  if (isMe) { const meta = document.createElement("div"); meta.className = "msg-meta"; meta.innerHTML = `<span class="status-badge">Sent</span>`; row.appendChild(meta); }
+  messageMap.set(msgId, { row, reactions: { my: null, peer: null } });
+  chatMessages.appendChild(row); scrollToBottom();
+}
+function setComposerEnabled(enabled) { msgInput.disabled = !enabled; sendBtn.disabled = !enabled; }
+
+const lobbyChannel = supabase.channel("fpi-lobby", { config: { presence: { key: myId }, broadcast: { self: false } } });
+function updateLobbyCounts() {
+  const users = Object.values(lobbyChannel.presenceState()).map((arr) => arr[0]).filter(Boolean);
+  const count = Math.max(users.length, 1);
+  latestOnlineCount = count;
+  onlineCountEl.textContent = String(users.length);
+  waitingCountEl.textContent = String(users.filter((u) => u.waiting).length);
+  headerOnlineEl.textContent = String(users.length);
+  screenOnlineCountEl.textContent = String(count);
+  document.title = `${users.length} live · FPI Strangers`;
+  if (isSearching) connectingSub.textContent = count === 1 ? "1 person online right now" : `${count} people online right now`;
+}
+async function trackStatus(waiting) {
+  await lobbyChannel.track({ id: myId, dept: selectedDept || "", waiting, joinedAt: Date.now() }).catch(() => {});
+}
+function stopTypingEmit() {
+  clearTimeout(typingTimeout);
+  if (isTypingSent && roomChannel) {
+    isTypingSent = false;
+    roomChannel.send({ type: "broadcast", event: "typing", payload: { from: myId, isTyping: false } }).catch(() => {});
+  }
+}
+async function cleanupRoomChannel(channelToRemove, notifyLeave = false) {
+  if (!channelToRemove) return;
+  if (notifyLeave) {
+    await channelToRemove.send({ type: "broadcast", event: "leave", payload: { from: myId } }).catch(() => {});
+  }
+  await supabase.removeChannel(channelToRemove).catch(() => {});
+}
+async function leaveRoom(silent = false, token = ++sessionToken) {
+  isSearching = false;
+  stopTypingEmit();
+  clearReplyTarget();
+  setComposerEnabled(false);
+
+  const oldChannel = roomChannel;
+  roomChannel = null;
+  currentRoomId = null;
+  peerDept = "";
+  messageMap.clear();
+  unreadStrangerMsgIds.clear();
+
+  await cleanupRoomChannel(oldChannel, !silent);
+  if (token !== sessionToken) return;
+
+  await trackStatus(false);
+  if (token !== sessionToken) return;
+
+  if (!silent && chatScreen.classList.contains("active")) {
+    runSwitchAnimation(() => {
+      chatStatus.textContent = "Disconnected";
+      chatSubStatus.textContent = "Tap Next to find another stranger";
+      showConnectingCard("Chat ended", "Tap Try Again to connect with someone new.", true);
+    });
+  }
+}
+async function joinRoom(roomId, incomingPeerDept = "", token = sessionToken) {
+  if (!roomId || token !== sessionToken) return;
+  const oldChannel = roomChannel;
+  roomChannel = null;
+  await cleanupRoomChannel(oldChannel, false);
+  if (token !== sessionToken) return;
+
+  isSearching = false;
+  currentRoomId = roomId;
+  peerDept = VALID_DEPTS.includes(incomingPeerDept) ? incomingPeerDept : "";
+  messageMap.clear();
+  unreadStrangerMsgIds.clear();
+
+  await trackStatus(false);
+  if (token !== sessionToken) return;
+
+  runSwitchAnimation(() => {
+    chatMessages.innerHTML = "";
+    chatStatus.textContent = formatPeerLabel(peerDept);
+    chatSubStatus.textContent = "Connected anonymously";
+    showConversationStage();
+    setComposerEnabled(true);
+    addSystemMessage(`${formatPeerLabel(peerDept)} এর সাথে যুক্ত হয়েছেন। ভদ্রতা বজায় রাখুন।`);
+  });
+
+  const nextChannel = supabase.channel(`room:${roomId}`, { config: { broadcast: { self: false } } })
+    .on("broadcast", { event: "hello" }, ({ payload }) => {
+      if (token !== sessionToken) return;
+      if (payload?.from !== myId && VALID_DEPTS.includes(payload?.dept)) {
+        peerDept = payload.dept;
+        chatStatus.textContent = formatPeerLabel(peerDept);
+        peerAvatar.textContent = peerDept;
+      }
+    })
+    .on("broadcast", { event: "chat" }, ({ payload }) => {
+      if (token !== sessionToken || !payload || typeof payload.text !== "string") return;
+      const msgId = payload.msgId || makeId(); setPeerTyping(false);
+      const formattedReply = payload.replyTo ? { text: payload.replyTo.text, authorLabel: payload.replyTo.replyToOriginalSenderIsSender ? "Stranger" : "You" } : null;
+      addChatMessage({ msgId, text: payload.text, isMe: false, replyTo: formattedReply });
+      unreadStrangerMsgIds.add(msgId); sendSeenIfVisible();
+    })
+    .on("broadcast", { event: "typing" }, ({ payload }) => { if (token === sessionToken && payload?.from !== myId) setPeerTyping(Boolean(payload?.isTyping)); })
+    .on("broadcast", { event: "seen" }, ({ payload }) => { if (token === sessionToken && payload?.from !== myId) markLastSentSeen(); })
+    .on("broadcast", { event: "react" }, ({ payload }) => {
+      if (token !== sessionToken || !payload || payload.from === myId || !payload.msgId) return;
+      const entry = messageMap.get(payload.msgId); if (!entry) return;
+      entry.reactions.peer = payload.emoji || null; updateReactionsUI(payload.msgId);
+    })
+    .on("broadcast", { event: "leave" }, () => {
+      if (token !== sessionToken) return;
+      setPeerTyping(false); setComposerEnabled(false); clearReplyTarget();
+      chatStatus.textContent = "Stranger left"; chatSubStatus.textContent = "Press Next to start a new chat";
+      addSystemMessage("অন্য সদস্য চ্যাট থেকে বেরিয়ে গেছেন। 'Next' চাপুন।");
+    })
+    .subscribe(async (status) => {
+      if (status === "SUBSCRIBED" && token === sessionToken && roomChannel === nextChannel) {
+        await nextChannel.send({ type: "broadcast", event: "hello", payload: { from: myId, dept: selectedDept } }).catch(() => {});
+      }
+    });
+
+  roomChannel = nextChannel;
+}
+async function startMatchmaking() {
+  if (actionLock) return;
+  if (!selectedDept) {
+    openDeptModal(false);
+    return;
+  }
+  actionLock = true;
+  const token = ++sessionToken;
+  try {
+    openChatScreen();
+    await leaveRoom(true, token);
+    if (token !== sessionToken) return;
+
+    peerDept = "";
+    isSearching = true;
+    runSwitchAnimation(() => {
+      chatStatus.textContent = "FPI Stranger";
+      chatSubStatus.textContent = "Looking for an online stranger";
+      showConnectingCard("Connecting with a stranger...", latestOnlineCount === 1 ? "1 person online right now" : `${latestOnlineCount} people online right now`, false);
+    });
+
+    const waiters = Object.values(lobbyChannel.presenceState()).map((arr) => arr[0]).filter((u) => u && u.id !== myId && u.waiting);
+    if (waiters.length > 0) {
+      const peer = waiters[Math.floor(Math.random() * waiters.length)];
+      const roomId = [myId, peer.id].sort().join("_");
+      await lobbyChannel.send({ type: "broadcast", event: "matched", payload: { from: myId, fromDept: selectedDept, to: peer.id, roomId } }).catch(() => {});
+      await joinRoom(roomId, peer.dept || "", token);
+      return;
+    }
+    await trackStatus(true);
+  } finally {
+    actionLock = false;
+  }
+}
+lobbyChannel
+  .on("presence", { event: "sync" }, updateLobbyCounts)
+  .on("broadcast", { event: "matched" }, async ({ payload }) => {
+    if (payload?.to === myId && isSearching && payload.roomId) {
+      await joinRoom(payload.roomId, payload.fromDept || "", sessionToken);
+    }
+  })
+  .subscribe(async (status) => { if (status === "SUBSCRIBED") await trackStatus(false); });
+
+deptConfirmBtn.addEventListener("click", async () => {
+  if (!pendingDept) return;
+  selectedDept = pendingDept;
+  syncDeptUI();
+  closeDeptModal();
+  await trackStatus(false);
+  await startMatchmaking();
+});
+
+[heroStartBtn, findMatchBtn].forEach((b) => b.addEventListener("click", () => {
+  if (!selectedDept) openDeptModal(false);
+  else startMatchmaking();
+}));
+changeDeptBtn.addEventListener("click", () => openDeptModal(true));
+[retryMatchBtn, nextBtn].forEach((b) => b.addEventListener("click", startMatchmaking));
+
+cancelMatchBtn.addEventListener("click", () => {
+  const token = ++sessionToken;
+  closeChatScreen(false);
+  leaveRoom(true, token);
+});
+leaveBtn.addEventListener("click", () => {
+  const token = ++sessionToken;
+  leaveRoom(false, token);
+});
+backBtn.addEventListener("click", () => {
+  const token = ++sessionToken;
+  closeChatScreen(false);
+  leaveRoom(true, token);
+});
+replyCancelBtn.addEventListener("click", clearReplyTarget);
+document.addEventListener("click", closeAllReactionPickers);
+document.addEventListener("visibilitychange", sendSeenIfVisible);
+
+msgInput.addEventListener("input", () => {
+  if (!roomChannel) return;
+  if (msgInput.value.trim().length > 0 && !isTypingSent) {
+    isTypingSent = true;
+    roomChannel.send({ type: "broadcast", event: "typing", payload: { from: myId, isTyping: true } }).catch(() => {});
+  }
+  clearTimeout(typingTimeout); typingTimeout = setTimeout(stopTypingEmit, 1200);
+});
+
+chatForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const text = msgInput.value.trim();
+  if (!text || !roomChannel) return;
+  const msgId = makeId();
+  const replyPayload = replyTarget ? { msgId: replyTarget.msgId, text: replyTarget.text, replyToOriginalSenderIsSender: replyTarget.isMe } : null;
+  const localReplyDisplay = replyTarget ? { text: replyTarget.text, authorLabel: replyTarget.isMe ? "You" : "Stranger" } : null;
+  msgInput.value = ""; stopTypingEmit(); clearReplyTarget();
+  addChatMessage({ msgId, text, isMe: true, replyTo: localReplyDisplay });
+  await roomChannel.send({ type: "broadcast", event: "chat", payload: { from: myId, msgId, text, replyTo: replyPayload } }).catch(() => {});
+});
+
+window.addEventListener("beforeunload", () => {
+  if (roomChannel) roomChannel.send({ type: "broadcast", event: "leave", payload: { from: myId } });
 });
 </script>
 </body>
