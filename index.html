@@ -155,11 +155,11 @@ header{
 /* Quick-Jump Dock */
 .premium-dock{
   display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
-  margin:0 auto 24px;padding:7px;max-width:640px;border-radius:999px;
+  margin:0 auto 24px;padding:7px;max-width:740px;border-radius:999px;
   background:var(--surface);border:1px solid var(--border);backdrop-filter:blur(18px);box-shadow:var(--shadow);
 }
 .dock-item{
-  display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;
   text-decoration:none;color:var(--text);font-size:13.5px;font-weight:700;
   transition:transform .2s ease,background .2s ease,color .2s ease;
 }
@@ -208,8 +208,51 @@ header{
 .card p{color:var(--muted);font-size:14px;line-height:1.78}
 .stat-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:13px;color:var(--muted);font-weight:600}
 
-.inst-box{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+/* Institute Expanded Info */
+.inst-header{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:16px}
 .institute-logo{width:76px;height:76px;border-radius:50%;object-fit:contain;background:var(--bg);border:1px solid var(--border);padding:4px;flex-shrink:0}
+.inst-tagline{color:var(--accent);font-size:13.5px;font-weight:700;letter-spacing:.3px;margin-top:2px}
+.inst-body p{margin-bottom:12px}
+.inst-facts{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:10px;margin-top:18px;margin-bottom:18px;
+}
+.fact-item{
+  background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:12px 14px;
+}
+.fact-item span{display:block;font-size:11.5px;color:var(--muted);margin-bottom:2px}
+.fact-item strong{font-size:14px;color:var(--text)}
+.inst-motto{
+  padding:14px 18px;border-radius:18px;background:var(--sys-bg);color:var(--sys-text);
+  border:1px solid var(--border);text-align:center;line-height:1.7;
+}
+.inst-motto strong{display:block;font-size:15.5px;margin-bottom:2px}
+
+/* Department Info Cards */
+.dept-info-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px;
+}
+.dept-info-card{
+  background:var(--bg);border:1px solid var(--border);border-radius:22px;padding:18px;
+  display:flex;flex-direction:column;gap:8px;transition:transform .2s ease,border-color .2s ease;
+}
+.dept-info-card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.dept-icon-box{
+  width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+  font-size:21px;background:var(--surface);border:1px solid var(--border);
+}
+.dept-info-card h4{font-size:16.5px;font-weight:700;color:var(--text)}
+.dept-code-line{font-size:12.5px;font-weight:700;color:var(--accent)}
+.dept-info-card p{font-size:13.2px;color:var(--muted);line-height:1.68}
+
+/* Terms & Conditions */
+.terms-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+.term-item{
+  background:var(--bg);border:1px solid var(--border);border-radius:18px;padding:14px 16px;
+}
+.term-item h4{font-size:14.5px;color:var(--text);margin-bottom:5px}
+.term-item p,.term-item li{font-size:13px;color:var(--muted);line-height:1.65}
+.term-item ul{padding-left:18px;margin-top:4px}
 
 .dev-card{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .dev-photo{width:88px;height:88px;border-radius:26px;object-fit:cover;border:2px solid var(--border);flex-shrink:0}
@@ -218,6 +261,17 @@ header{
 .chip{padding:5px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--border);font-size:12px;font-weight:600;color:var(--muted)}
 
 .support-card{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+
+/* Footer Tech Badges */
+.footer-tech{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:12px 0 8px;
+}
+.tech-badge{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--border);color:var(--text);
+  font-size:12px;font-weight:600;
+}
+.tech-badge.cf{color:#fbbf24;border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.08)}
 
 /* Department Selection Modal */
 .dept-modal{
@@ -283,14 +337,12 @@ header{
 .chat-messages{flex:1;overflow-y:auto;padding:16px 14px 10px;display:none;flex-direction:column;gap:12px}
 .chat-messages.active{display:flex}
 
-/* Slow Smooth Message Send & Receive Animations */
 .msg-row{display:flex;flex-direction:column;max-width:84%;position:relative;animation:msgPopIn .52s cubic-bezier(.16,1,.3,1) both}
 .msg-row.me{align-self:flex-end;align-items:flex-end;animation-name:msgSendIn}
 .msg-row.stranger{align-self:flex-start;align-items:flex-start}
 @keyframes msgSendIn{0%{opacity:0;transform:translateY(18px) translateX(10px) scale(.94)}100%{opacity:1;transform:translateY(0) translateX(0) scale(1)}}
 @keyframes msgPopIn{0%{opacity:0;transform:translateY(16px) translateX(-8px) scale(.95)}100%{opacity:1;transform:translateY(0) translateX(0) scale(1)}}
 
-/* Swipe-to-Reply */
 .msg-swipe-wrap{position:relative;display:flex;align-items:center;max-width:100%;touch-action:pan-y}
 .swipe-reply-cue{position:absolute;right:-38px;width:30px;height:30px;border-radius:50%;background:var(--sys-bg);color:var(--sys-text);display:grid;place-items:center;font-size:14px;font-weight:700;opacity:0;transform:scale(.65);transition:opacity .12s ease,transform .12s ease;pointer-events:none}
 .swipe-reply-cue.ready{background:var(--accent);color:var(--btn-text)}
@@ -304,7 +356,6 @@ header{
 .msg-reply-quote strong{display:block;font-size:11px}
 .msg-reply-quote span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* Reaction Picker & Pills */
 .reaction-picker{display:flex;align-items:center;gap:4px;background:var(--surface-strong);backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:999px;padding:5px 9px;box-shadow:var(--shadow);margin-bottom:6px;opacity:0;transform:translateY(8px) scale(.84);pointer-events:none;transition:opacity .2s ease,transform .32s cubic-bezier(.34,1.56,.64,1);z-index:10}
 .reaction-picker.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
 .react-choice{background:none;border:none;padding:4px 5px;border-radius:999px;cursor:pointer;display:grid;place-items:center;transition:transform .22s cubic-bezier(.34,1.56,.64,1)}
@@ -313,14 +364,12 @@ header{
 .reaction-pill{display:inline-flex;align-items:center;gap:4px;background:var(--surface-strong);border:1px solid var(--border);border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700;animation:reactionSpring .34s cubic-bezier(.34,1.56,.64,1)}
 @keyframes reactionSpring{0%{opacity:0;transform:scale(.35) translateY(6px)}65%{opacity:1;transform:scale(1.16) translateY(-1px)}100%{opacity:1;transform:scale(1) translateY(0)}}
 
-/* Unique Seen Badge */
 .msg-meta{margin-top:4px;padding:0 3px;display:flex;align-items:center;justify-content:flex-end}
 .status-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--muted);padding:2px 8px;border-radius:999px;background:var(--surface)}
 .status-badge.seen{position:relative;overflow:hidden;color:var(--accent);border:1px solid var(--border);animation:seenPop .36s cubic-bezier(.34,1.56,.64,1)}
 .seen-dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
 @keyframes seenPop{0%{opacity:0;transform:scale(.75) translateY(3px)}100%{opacity:1;transform:scale(1) translateY(0)}}
 
-/* Typing & Reply Bar */
 .typing-indicator{display:none;align-items:center;gap:8px;padding:6px 16px 8px;font-size:12.5px;color:var(--muted);font-weight:600}
 .typing-indicator.active{display:flex}
 .typing-dots{display:inline-flex;gap:4px;background:var(--surface);border:1px solid var(--border);padding:7px 11px;border-radius:16px}
@@ -343,14 +392,17 @@ header{
 
 .toast-box{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--surface-strong);color:var(--text);padding:13px 20px;border-radius:16px;font-size:13.5px;font-weight:600;border:1px solid var(--border);box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:all .3s ease;z-index:3000}
 .toast-box.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
-footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:42px;line-height:1.9}
+footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:42px;line-height:1.9;border-top:1px solid var(--border);padding-top:22px}
 footer a{color:var(--text);text-decoration:none;margin:0 8px;font-weight:600}
 
+@media(max-width:860px){
+  .dept-info-grid{grid-template-columns:repeat(2,1fr)}
+}
 @media(max-width:720px){
-  .bento{grid-template-columns:1fr}
+  .bento,.dept-info-grid,.terms-list{grid-template-columns:1fr}
   .span-2,.span-3{grid-column:span 1}
   .brand p{display:none}
-  .dev-card,.inst-box,.support-card{flex-direction:column;text-align:center}
+  .dev-card,.inst-header,.support-card{flex-direction:column;text-align:center}
   .chips{justify-content:center}
 }
 </style>
@@ -381,6 +433,8 @@ footer a{color:var(--text);text-decoration:none;margin:0 8px;font-weight:600}
       <a href="#home">🏠 Home</a>
       <a href="#chat">💬 Stranger Chat</a>
       <a href="#institute">🎓 Institute Info</a>
+      <a href="#departments">🏛️ Departments</a>
+      <a href="#terms">📜 Terms &amp; Conditions</a>
       <a href="#developer">👨‍💻 Developer</a>
       <a class="nav-support" href="https://m.me/t4mimmmah" target="_blank" rel="noopener noreferrer">🛟 Live Support</a>
     </nav>
@@ -402,12 +456,15 @@ footer a{color:var(--text);text-decoration:none;margin:0 8px;font-weight:600}
   <nav class="premium-dock" aria-label="Quick sections">
     <a class="dock-item active" href="#chat">💬 Chat</a>
     <a class="dock-item" href="#institute">🎓 Institute</a>
+    <a class="dock-item" href="#departments">🏛️ Departments</a>
+    <a class="dock-item" href="#terms">📜 Terms</a>
     <a class="dock-item" href="#developer">👨‍💻 Developer</a>
-    <a class="dock-item support-link" href="https://m.me/t4mimmmah" target="_blank" rel="noopener noreferrer">🛟 Live Support</a>
+    <a class="dock-item support-link" href="https://m.me/t4mimmmah" target="_blank" rel="noopener noreferrer">🛟 Support</a>
   </nav>
 
   <section class="bento">
-    <div class="card span-2" id="chat">
+    <!-- Chat Card -->
+    <div class="card span-3" id="chat">
       <span class="card-tag">LIVE CAMPUS CHAT</span>
       <h3>র‍্যান্ডম ম্যাচমেকিং</h3>
       <p>পরিচয় গোপন রেখে কথা বলুন, মনের কথা ভাগ করে নিন অচেনা কারও সঙ্গে। কোনো পরিচয়ের বাধা ছাড়াই নতুন মানুষের সঙ্গে যুক্ত হোন, গড়ে তুলুন নতুন বন্ধুত্ব আর উপভোগ করুন এক ভিন্নধর্মী কথোপকথনের অভিজ্ঞতা। এখানে প্রতিটি নতুন ম্যাচ মানেই নতুন একজন মানুষ, নতুন গল্প আর নতুন কিছু মুহূর্ত!</p>
@@ -422,17 +479,141 @@ footer a{color:var(--text);text-decoration:none;margin:0 8px;font-weight:600}
       </div>
     </div>
 
-    <div class="card" id="institute">
+    <!-- Expanded Institute Info -->
+    <div class="card span-3" id="institute">
       <span class="card-tag">INSTITUTE INFO</span>
-      <div class="inst-box">
+      <div class="inst-header">
         <img class="institute-logo" src="./institute-logo.png" alt="FPI Logo" onerror="this.onerror=null;this.src='https://placehold.co/150x150/0d1326/7dd3fc?text=FPI';">
         <div>
-          <h3>Feni Government Polytechnic Institute</h3>
-          <p>ফেনী পলিটেকনিক ইনস্টিটিউট বাংলাদেশের একটি সুপরিচিত সরকারি কারিগরি শিক্ষাপ্রতিষ্ঠান। ১৯৬৪ সালে প্রতিষ্ঠিত এই প্রতিষ্ঠানটি দক্ষ ও যোগ্য ডিপ্লোমা প্রকৌশলী তৈরিতে গুরুত্বপূর্ণ ভূমিকা পালন করে আসছে। এখানে বিভিন্ন প্রযুক্তি বিভাগে শিক্ষার্থীদের হাতে-কলমে কারিগরি শিক্ষা প্রদান করা হয়। এটি ফেনী জেলার অন্যতম গুরুত্বপূর্ণ শিক্ষা প্রতিষ্ঠান।</p>
+          <h3>ফেনী পলিটেকনিক ইনস্টিটিউট</h3>
+          <div class="inst-tagline">ঐতিহ্য • প্রযুক্তি • সম্ভাবনা</div>
+        </div>
+      </div>
+
+      <div class="inst-body">
+        <p>১৯৬৪ সালে প্রতিষ্ঠিত ফেনী পলিটেকনিক ইনস্টিটিউট বাংলাদেশের অন্যতম প্রাচীন ও ঐতিহ্যবাহী সরকারি কারিগরি শিক্ষাপ্রতিষ্ঠান। দীর্ঘ ছয় দশকেরও বেশি সময় ধরে প্রতিষ্ঠানটি মানসম্মত কারিগরি শিক্ষা প্রদান এবং দক্ষ ও যোগ্য প্রকৌশলী তৈরিতে গুরুত্বপূর্ণ ভূমিকা পালন করে আসছে।</p>
+        <p>ফেনী সদর এলাকায় অবস্থিত সবুজে ঘেরা মনোরম এই ক্যাম্পাস শিক্ষার্থীদের জ্ঞানচর্চা, সৃজনশীলতা ও প্রযুক্তিগত দক্ষতা বিকাশের এক অনন্য পরিবেশ তৈরি করেছে। তাত্ত্বিক শিক্ষার পাশাপাশি ব্যবহারিক জ্ঞান অর্জনের মাধ্যমে শিক্ষার্থীরা নিজেদের ভবিষ্যৎ কর্মজীবনের জন্য প্রস্তুত করে।</p>
+        <p>প্রতিষ্ঠানটি শুধু প্রযুক্তিগত শিক্ষা অর্জনের একটি কেন্দ্র নয়, বরং হাজারো শিক্ষার্থীর স্বপ্ন, পরিশ্রম, আবেগ ও সুন্দর স্মৃতির সঙ্গে জড়িয়ে থাকা একটি প্রিয় শিক্ষাঙ্গন। প্রতিদিন নতুন মানুষের সঙ্গে পরিচয়, বন্ধুত্ব, অভিজ্ঞতা বিনিময় এবং নিজেকে আরও ভালোভাবে গড়ে তোলার সুযোগ তৈরি হয় এই ক্যাম্পাসে।</p>
+      </div>
+
+      <h4 style="margin-top:16px;font-size:16px;color:var(--accent);">এক নজরে আমাদের প্রতিষ্ঠান</h4>
+      <div class="inst-facts">
+        <div class="fact-item"><span>প্রতিষ্ঠাকাল</span><strong>১৯৬৪ সাল</strong></div>
+        <div class="fact-item"><span>প্রতিষ্ঠানের ধরন</span><strong>সরকারি পলিটেকনিক ইনস্টিটিউট</strong></div>
+        <div class="fact-item"><span>ক্যাম্পাসের আয়তন</span><strong>প্রায় ১৫.৯৭ একর</strong></div>
+        <div class="fact-item"><span>শিক্ষাক্রম</span><strong>ডিপ্লোমা ইন ইঞ্জিনিয়ারিং</strong></div>
+        <div class="fact-item"><span>শিক্ষাক্রমের মেয়াদ</span><strong>৪ বছর</strong></div>
+        <div class="fact-item"><span>শিক্ষা বোর্ড</span><strong>বাংলাদেশ কারিগরি শিক্ষা বোর্ড (BTEB)</strong></div>
+        <div class="fact-item"><span>পরিচালনায়</span><strong>কারিগরি শিক্ষা অধিদপ্তর (DTE)</strong></div>
+        <div class="fact-item"><span>প্রতিষ্ঠান কোড</span><strong>69015</strong></div>
+        <div class="fact-item"><span>EIIN</span><strong>133212</strong></div>
+        <div class="fact-item"><span>অবস্থান</span><strong>ফলেশ্বর, ফেনী সদর, ফেনী।</strong></div>
+      </div>
+
+      <div class="inst-motto">
+        <strong>আমাদের ক্যাম্পাস, আমাদের গর্ব।</strong>
+        একটি প্রতিষ্ঠান, অসংখ্য স্বপ্ন, হাজারো গল্প এবং ভবিষ্যৎ গড়ার অফুরন্ত সম্ভাবনা।
+      </div>
+    </div>
+
+    <!-- 6 Departments Section -->
+    <div class="card span-3" id="departments">
+      <span class="card-tag">DEPARTMENTS</span>
+      <h3>আমাদের ৬টি ডিপার্টমেন্ট</h3>
+      <p>ফেনী পলিটেকনিক ইনস্টিটিউটের ডিপ্লোমা ইন ইঞ্জিনিয়ারিংয়ের ৬টি প্রযুক্তি বিভাগ ও তাদের BTEB কোড।</p>
+
+      <div class="dept-info-grid">
+        <div class="dept-info-card">
+          <div class="dept-icon-box">💻</div>
+          <h4>কম্পিউটার সায়েন্স অ্যান্ড টেকনোলজি</h4>
+          <div class="dept-code-line">Computer Science &amp; Technology · কোড 666</div>
+          <p>প্রোগ্রামিং, নেটওয়ার্কিং, সফটওয়্যার ও আধুনিক প্রযুক্তির দুনিয়া গড়ে তোলার কারিগর তৈরি হয় এই ডিপার্টমেন্টে।</p>
+        </div>
+
+        <div class="dept-info-card">
+          <div class="dept-icon-box">🏗️</div>
+          <h4>সিভিল টেকনোলজি</h4>
+          <div class="dept-code-line">Civil Technology · কোড 664</div>
+          <p>ভবন, সেতু, সড়ক, বাঁধ—দেশের অবকাঠামো ও স্থায়ী নির্মাণের মূল ভিত্তি তৈরি হয় এই ডিপার্টমেন্টে।</p>
+        </div>
+
+        <div class="dept-info-card">
+          <div class="dept-icon-box">🔋</div>
+          <h4>পাওয়ার টেকনোলজি</h4>
+          <div class="dept-code-line">Power Technology · কোড 671</div>
+          <p>পাওয়ার প্ল্যান্ট, সাবস্টেশন ও জ্বালানি ব্যবস্থাপনার মতো গুরুত্বপূর্ণ খাতে দক্ষ প্রকৌশলী গড়ে তোলে এই বিভাগ।</p>
+        </div>
+
+        <div class="dept-info-card">
+          <div class="dept-icon-box">⚙️</div>
+          <h4>মেকানিক্যাল টেকনোলজি</h4>
+          <div class="dept-code-line">Mechanical Technology · কোড 670</div>
+          <p>ইঞ্জিন, মেশিনারি, উৎপাদন ও ইন্ডাস্ট্রিয়াল মেকানিক্সের সব কাজ এই ডিপার্টমেন্টের প্রাণ।</p>
+        </div>
+
+        <div class="dept-info-card">
+          <div class="dept-icon-box">📐</div>
+          <h4>আর্কিটেকচার টেকনোলজি</h4>
+          <div class="dept-code-line">Architecture Technology · কোড 661</div>
+          <p>নকশা, স্পেস প্ল্যানিং, নান্দনিকতা আর আধুনিক স্থাপত্যের সমন্বয়ে ক্যাম্পাস ও শহরের রূপ দেয় এই বিভাগ।</p>
+        </div>
+
+        <div class="dept-info-card">
+          <div class="dept-icon-box">⚡</div>
+          <h4>ইলেকট্রিক্যাল টেকনোলজি</h4>
+          <div class="dept-code-line">Electrical Technology · কোড 667</div>
+          <p>বিদ্যুৎ উৎপাদন, বিতরণ আর নিয়ন্ত্রণের পুরো জগৎটাই এদের হাতে—ঘরের বাতি থেকে শিল্পকারখানার মোটর সবখানেই ছোঁয়া।</p>
         </div>
       </div>
     </div>
 
+    <!-- Terms & Conditions -->
+    <div class="card span-3" id="terms">
+      <span class="card-tag">TERMS &amp; CONDITIONS</span>
+      <h3>শর্তাবলী ও নীতিমালা</h3>
+      <p>সর্বশেষ আপডেট: ডিসেম্বর ২০২৬ · এই ওয়েবসাইটটি ব্যবহার করার মাধ্যমে আপনি নিচের শর্তগুলোতে সম্মতি দিচ্ছেন।</p>
+
+      <div class="terms-list">
+        <div class="term-item">
+          <h4>১. ব্যবহারের যোগ্যতা ও উদ্দেশ্য</h4>
+          <p>এই প্ল্যাটফর্মটি বন্ধুত্বপূর্ণ আড্ডা, ক্যাম্পাস পরিচিতি ও ইতিবাচক যোগাযোগের জন্য তৈরি। অসৎ উদ্দেশ্যে, হয়রানি করতে বা প্রতিষ্ঠানের ভাবমূর্তি ক্ষুণ্ণ করতে এটি ব্যবহার করা যাবে না।</p>
+        </div>
+        <div class="term-item">
+          <h4>২. পরিচয় গোপন রাখা ও নিরাপত্তা</h4>
+          <p>চ্যাটে নিজের ফোন নম্বর, বাসার ঠিকানা, ইমেইল, পাসওয়ার্ড, OTP বা ব্যক্তিগত ছবি শেয়ার করা থেকে বিরত থাকুন। নিজ দায়িত্বে কথা বলুন।</p>
+        </div>
+        <div class="term-item">
+          <h4>৩. নিষিদ্ধ আচরণ</h4>
+          <ul>
+            <li>গালিগালাজ, বুলিং, হুমকি বা যেকোনো হয়রানি।</li>
+            <li>অশ্লীল, বিদ্বেষমূলক বা আইনবিরোধী কনটেন্ট।</li>
+            <li>স্প্যামিং, ফিশিং লিংক বা ভুয়া পরিচয় (Impersonation)।</li>
+          </ul>
+        </div>
+        <div class="term-item">
+          <h4>৪. মডারেশন ও ব্যবস্থা গ্রহণ</h4>
+          <p>কোনো ব্যবহারকারী শর্ত ভঙ্গ করলে বা অভিযোগের ভিত্তিতে তার সেশন সাময়িকভাবে বা স্থায়ীভাবে সীমিত/ব্লক করার অধিকার কর্তৃপক্ষ সংরক্ষণ করে।</p>
+        </div>
+        <div class="term-item">
+          <h4>৫. প্রাতিষ্ঠানিক ডিসক্লেইমার</h4>
+          <p><strong>FPI Strangers</strong> একটি স্বাধীন শিক্ষার্থী-উদ্যোগে তৈরি কমিউনিটি প্ল্যাটফর্ম। এটি ফেনী সরকারি পলিটেকনিক ইনস্টিটিউটের অফিশিয়াল ওয়েবসাইট নয়।</p>
+        </div>
+        <div class="term-item">
+          <h4>৬. প্রযুক্তি ও ডেটা তথ্য</h4>
+          <p>কোড ও ডিপ্লয়মেন্ট <strong>GitHub</strong>-এর মাধ্যমে পরিচালিত এবং ডোমেইন/DNS ও সিকিউরিটি লেয়ার হিসেবে <strong>Cloudflare</strong> ব্যবহৃত। চ্যাটের জন্য বেসিক ব্রাউজার স্টোরেজ ব্যবহৃত হয়।</p>
+        </div>
+        <div class="term-item">
+          <h4>৭. দায়মুক্তি (Liability Disclaimer)</h4>
+          <p>চ্যাটে ব্যবহৃত কোনো মন্তব্য, তথ্য বা মতামতের দায় FPI Strangers বা এর ডেভেলপার বহন করে না। সম্পূর্ণ দায় সংশ্লিষ্ট ব্যবহারকারীর।</p>
+        </div>
+        <div class="term-item">
+          <h4>৮. নীতিমালার পরিবর্তন</h4>
+          <p>প্রয়োজন অনুযায়ী এই শর্তাবলী যেকোনো সময় হালনাগাদ করা হতে পারে। পরিবর্তনের পর ওয়েবসাইট ব্যবহার অব্যাহত রাখলে নতুন শর্তে সম্মতি ধরে নেওয়া হবে।</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Developer -->
     <div class="card span-3 dev-card" id="developer">
       <img class="dev-photo" src="./developer.jpg" alt="Al Samir Tamim" onerror="this.onerror=null;this.src='https://placehold.co/160x160/0d1326/7dd3fc?text=AS';">
       <div class="dev-meta">
@@ -447,6 +628,7 @@ footer a{color:var(--text);text-decoration:none;margin:0 8px;font-weight:600}
       </div>
     </div>
 
+    <!-- Support -->
     <div class="card span-3 support-card" id="support">
       <div>
         <span class="card-tag">LIVE SUPPORT</span>
@@ -464,10 +646,16 @@ footer a{color:var(--text);text-decoration:none;margin:0 8px;font-weight:600}
       <a href="#home">Home</a>
       <a href="#chat">Chat</a>
       <a href="#institute">Institute</a>
+      <a href="#departments">Departments</a>
+      <a href="#terms">Terms</a>
       <a href="#developer">Developer</a>
       <a href="https://m.me/t4mimmmah" target="_blank" rel="noopener noreferrer">Live Support</a>
     </div>
-    <p>© 2026 FPI Strangers · Independent student-focused platform</p>
+    <div class="footer-tech">
+      <span class="tech-badge">Built with GitHub</span>
+      <span class="tech-badge cf">Domain &amp; DNS via Cloudflare</span>
+    </div>
+    <p>© 2026 FPI Strangers · Independent student-focused platform · All rights reserved.</p>
   </footer>
 </main>
 
@@ -654,7 +842,6 @@ const leaveBtn = document.getElementById("leaveBtn");
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const myId = crypto.randomUUID ? crypto.randomUUID() : `u_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 
-// Refresh করলে প্রতিবার নতুন করে Department সিলেক্ট করতে হবে
 let selectedDept = "";
 let pendingDept = "";
 
